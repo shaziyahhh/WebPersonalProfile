@@ -2,134 +2,180 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Personal Profile Form | webProfile</title>
+    <title>Add Profile | Student System</title>
     <style>
-        body {
-            font-family: Tahoma, Arial, sans-serif;
-            background-color: #FFF8E7;
+
+        body { 
+            margin: 0; 
+            font-family: Tahoma, Arial, sans-serif; 
+            background-color: #FFF8E7; 
+            display: flex;
             color: #333;
-            margin: 0;
-            padding: 0;
         }
 
-        .container {
-            max-width: 650px;
-            margin: 60px auto;
-            background-color: #FAF0E6;
-            padding: 40px 45px;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-            border: 1px solid #D3D3D3;
+        .sidebar {
+            width: 250px;
+            background-color: #8B4513;
+            height: 100vh;
+            position: fixed;
+            padding-top: 30px;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
         }
 
-        h1 {
+        .sidebar h2 {
             text-align: center;
-            color: #8B4513;
-            margin-bottom: 35px;
-            font-size: 2em;
-            border-bottom: 2px solid #A9A9A9;
+            font-size: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            color: #FAF0E6;
+            display: block;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #A0522D;
+            border-left: 4px solid #EDE8D7;
+            color: #fff;
+        }
+
+        .main-content {
+            margin-left: 250px; 
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px;
+        }
+
+        .card { 
+            width: 100%;
+            max-width: 600px; 
+            background: #FAF0E6;
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
+            padding: 35px 40px; 
+            border: 1px solid #D3D3D3; 
+        }
+
+        h1 { 
+            color: #8B4513; 
+            text-align: center; 
+            margin-bottom: 25px; 
+            border-bottom: 2px solid #A9A9A9; 
             padding-bottom: 12px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            margin-top: 18px;
             font-weight: bold;
-            color: #5C4033;
-            font-size: 1em;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.95em;
         }
 
-        input[type="text"], input[type="email"], textarea {
+        input[type="text"], 
+        input[type="email"], 
+        select, 
+        textarea {
             width: 100%;
-            padding: 12px 12px;
-            margin-top: 6px;
+            padding: 12px;
             border: 1px solid #ccc;
             border-radius: 8px;
             background-color: #FFFFFF;
             font-family: Tahoma, sans-serif;
             font-size: 1em;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
-            transition: border-color 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+        input:focus, select:focus, textarea:focus {
             border-color: #8B4513;
-            box-shadow: 0 0 6px rgba(139,69,19,0.3);
             outline: none;
+            background-color: #fffdfa;
         }
 
-        textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        small {
-            display: block;
-            font-size: 0.82em;
-            color: #7A6A5B;
-            margin-top: 3px;
-            font-style: italic;
-        }
-
-        input[type="submit"] {
+        .btn-submit {
             width: 100%;
-            margin-top: 35px;
-            padding: 14px;
-            background-color: #B26666;
+            background-color: #8B4513;
             color: white;
-            font-weight: bold;
+            padding: 14px;
             border: none;
             border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
             cursor: pointer;
-            font-size: 1.05em;
-            transition: background-color 0.3s, transform 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 10px;
+            transition: 0.3s;
         }
 
-        input[type="submit"]:hover {
-            background-color: #8B4513;
-            transform: translateY(-2px);
+        .btn-submit:hover {
+            background-color: #5D2E0A;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
-        @media (max-width: 700px) {
-            .container {
-                padding: 30px 25px;
-            }
-            h1 {
-                font-size: 1.7em;
-            }
-        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>PERSONAL PROFILE INFORMATION</h1>
-        <form action="ProfileServlet" method="POST">
-            <label for="name">Name:</label>
-            <input type="text" name="name" required placeholder="Enter your full name">
-            <small>e.g. Ali bin Abu</small>
 
-            <label for="studentId">Student ID:</label>
-            <input type="text" name="studentId" required placeholder="Enter your student ID">
-            <small>e.g. 2021123456</small>
-
-            <label for="program">Program:</label>
-            <input type="text" name="program" required placeholder="Enter your program">
-            <small>e.g. CS266</small>
-
-            <label for="email">Email:</label>
-            <input type="email" name="email" required placeholder="Enter your email address">
-            <small>e.g. ali@gmail.com</small>
-            
-            <label for="hobbies">Hobbies:</label>
-            <input type="text" name="hobbies" required placeholder="Enter your hobbies">
-            <small>e.g. reading, swimming</small>
-
-            <label for="introduction">Short Self-Introduction:</label>
-            <textarea name="introduction" rows="5" required placeholder="Write a brief introduction about yourself"></textarea>
-
-            <input type="submit" value="Display Profile">
-        </form>
+    <div class="sidebar">
+        <h2>STUDENT HUB</h2>
+        <a href="profile_form.html" class="active">📝 Add New Profile</a>
+        <a href="viewProfiles.jsp">📋 View All Profiles</a>
     </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>CREATE PROFILE</h1>
+            
+            <form action="ProfileServlet" method="POST">
+                <div class="form-group">
+                    <label>FULL NAME</label>
+                    <input type="text" name="name" placeholder="e.g. Ahmad Razak" required>
+                </div>
+
+                <div class="form-group">
+                    <label>STUDENT ID</label>
+                    <input type="text" name="studentId" placeholder="e.g. 2023456789" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="program">PROGRAM</label>
+                    <input type="text" name="program" placeholder="e.g. CS266" required>
+                </div>
+
+                <div class="form-group">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" name="email" placeholder="student@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>HOBBIES</label>
+                    <input type="text" name="hobbies" placeholder="Reading, Coding, Gaming">
+                </div>
+
+                <div class="form-group">
+                    <label>SELF-INTRODUCTION</label>
+                    <textarea name="introduction" rows="4" placeholder="Tell us about yourself..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
 </body>
 </html>
